@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Feliz Cumpleaños Susan!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(45deg, #ff6b6b, #feca57, #48dbfb, #ff9ff3, #54a0ff);
+            background-size: 400% 400%;
+            animation: gradientShift 8s ease infinite;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        .birthday-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            max-width: 600px;
+            width: 100%;
+            transform: scale(0.8);
+            opacity: 0;
+            animation: cardEntrance 1.5s ease-out forwards;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+        }
+
+        @keyframes cardEntrance {
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .title {
+            font-size: 3.5em;
+            color: #e74c3c;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+            animation: titleBounce 2s ease-in-out infinite;
+            font-weight: bold;
+        }
+
+        @keyframes titleBounce {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .name {
+            font-size: 2.8em;
+            color: #8e44ad;
+            margin-bottom: 30px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            animation: nameGlow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes nameGlow {
+            from { text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2); }
+            to { text-shadow: 0 0 20px rgba(142, 68, 173, 0.6), 2px 2px 4px rgba(0, 0, 0, 0.2); }
+        }
+
+        .message {
+            font-size: 1.4em;
+            line-height: 1.8;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        .dedication {
+            font-size: 1.2em;
+            color: #34495e;
+            line-height: 1.6;
+            background: rgba(52, 152, 219, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 5px solid #3498db;
+        }
+
+        .balloons {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .balloon {
+            position: absolute;
+            width: 60px;
+            height: 80px;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .balloon:nth-child(1) {
+            background: #e74c3c;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .balloon:nth-child(2) {
+            background: #f39c12;
+            left: 85%;
+            animation-delay: 1s;
+        }
+
+        .balloon:nth-child(3) {
+            background: #9b59b6;
+            left: 70%;
+            animation-delay: 2s;
+        }
+
+        .balloon:nth-child(4) {
+            background: #3498db;
+            left: 20%;
+            animation-delay: 3s;
+        }
+
+        .balloon:nth-child(5) {
+            background: #2ecc71;
+            left: 60%;
+            animation-delay: 1.5s;
+        }
+
+        .balloon:nth-child(6) {
+            background: #e91e63;
+            left: 40%;
+            animation-delay: 2.5s;
+        }
+
+        @keyframes float {
+            0%, 100% { 
+                transform: translateY(100vh) rotate(0deg); 
+            }
+            50% { 
+                transform: translateY(-20px) rotate(10deg); 
+            }
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #f39c12;
+            animation: confettiFall 3s linear infinite;
+        }
+
+        .confetti:nth-child(odd) { background: #e74c3c; }
+        .confetti:nth-child(3n) { background: #9b59b6; }
+        .confetti:nth-child(4n) { background: #3498db; }
+        .confetti:nth-child(5n) { background: #2ecc71; }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(-100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        .heart {
+            position: absolute;
+            width: 20px;
+            height: 18px;
+            background: #e74c3c;
+            transform: rotate(-45deg);
+            animation: heartFloat 4s ease-in-out infinite;
+        }
+
+        .heart:before,
+        .heart:after {
+            content: '';
+            width: 20px;
+            height: 18px;
+            position: absolute;
+            background: #e74c3c;
+            border-radius: 50%;
+        }
+
+        .heart:before {
+            top: -9px;
+            left: 0;
+        }
+
+        .heart:after {
+            left: 9px;
+            top: 0;
+        }
+
+        @keyframes heartFloat {
+            0%, 100% { transform: rotate(-45deg) translateY(0px); opacity: 1; }
+            50% { transform: rotate(-45deg) translateY(-20px); opacity: 0.7; }
+        }
+
+        /* Posicionar corazones */
+        .heart:nth-child(1) { top: 20%; left: 15%; animation-delay: 0s; }
+        .heart:nth-child(2) { top: 60%; right: 10%; animation-delay: 1s; }
+        .heart:nth-child(3) { top: 30%; right: 20%; animation-delay: 2s; }
+        .heart:nth-child(4) { bottom: 20%; left: 20%; animation-delay: 1.5s; }
+
+        /* Posicionar confetti */
+        .confetti:nth-child(1) { left: 10%; animation-delay: 0s; }
+        .confetti:nth-child(2) { left: 20%; animation-delay: 0.5s; }
+        .confetti:nth-child(3) { left: 30%; animation-delay: 1s; }
+        .confetti:nth-child(4) { left: 40%; animation-delay: 1.5s; }
+        .confetti:nth-child(5) { left: 50%; animation-delay: 2s; }
+        .confetti:nth-child(6) { left: 60%; animation-delay: 2.5s; }
+        .confetti:nth-child(7) { left: 70%; animation-delay: 0.3s; }
+        .confetti:nth-child(8) { left: 80%; animation-delay: 0.8s; }
+        .confetti:nth-child(9) { left: 90%; animation-delay: 1.3s; }
+        .confetti:nth-child(10) { left: 15%; animation-delay: 1.8s; }
+
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2.5em;
+            }
+            
+            .name {
+                font-size: 2em;
+            }
+            
+            .message {
+                font-size: 1.2em;
+            }
+            
+            .birthday-card {
+                padding: 30px 20px;
+                margin: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Globos -->
+        <div class="balloons">
+            <div class="balloon"></div>
+            <div class="balloon"></div>
+            <div class="balloon"></div>
+            <div class="balloon"></div>
+            <div class="balloon"></div>
+            <div class="balloon"></div>
+        </div>
+
+        <!-- Confetti -->
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+        <div class="confetti"></div>
+
+        <!-- Corazones -->
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+        <div class="heart"></div>
+
+        <!-- Tarjeta principal -->
+        <div class="birthday-card">
+            <h1 class="title">¡Feliz Cumpleaños!</h1>
+            <h2 class="name">Susan Bernilla Alverca</h2>
+            
+            <p class="message">
+                En este día tan especial queremos celebrar contigo y enviarte los mejores deseos. 
+                Que este nuevo año de vida esté lleno de alegría, bendiciones, amor y momentos 
+                inolvidables junto a tus seres queridos.
+            </p>
+            
+            <div class="dedication">
+                <strong>Dedicatoria especial para tu onomástico:</strong><br><br>
+                Querida Susan, en el día de tu santo queremos recordarte lo especial que eres. 
+                Tu nombre lleva consigo la belleza de un lirio, símbolo de pureza y gracia, 
+                cualidades que reflejas cada día. Que la protección y bendiciones de tu santo 
+                patrono te acompañen siempre, iluminando tu camino con paz, sabiduría y felicidad. 
+                Que cada día sea una nueva oportunidad para brillar con tu luz única y compartir 
+                tu hermosa sonrisa con el mundo.
+                <br><br>
+                <em>¡Que tengas un día maravilloso lleno de sorpresas y momentos felices!</em>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Agregar más interactividad
+        document.addEventListener('click', function(e) {
+            // Crear un efecto de sparkles cuando se hace click
+            const sparkle = document.createElement('div');
+            sparkle.style.position = 'absolute';
+            sparkle.style.left = e.clientX + 'px';
+            sparkle.style.top = e.clientY + 'px';
+            sparkle.style.width = '6px';
+            sparkle.style.height = '6px';
+            sparkle.style.background = '#ffd700';
+            sparkle.style.borderRadius = '50%';
+            sparkle.style.pointerEvents = 'none';
+            sparkle.style.animation = 'sparkleEffect 1s ease-out forwards';
+            
+            document.body.appendChild(sparkle);
+            
+            setTimeout(() => {
+                sparkle.remove();
+            }, 1000);
+        });
+
+        // CSS para el efecto sparkle
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes sparkleEffect {
+                0% {
+                    transform: scale(0) rotate(0deg);
+                    opacity: 1;
+                }
+                50% {
+                    transform: scale(1.5) rotate(180deg);
+                    opacity: 1;
+                }
+                100% {
+                    transform: scale(0) rotate(360deg);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
